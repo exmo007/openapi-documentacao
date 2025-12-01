@@ -1,0 +1,106 @@
+openapi: 3.0.1
+info:
+  title: Documentação da API de Produtos
+  version: 1.0.0
+  description: >
+    Esta é a documentação OpenAPI da API Java desenvolvida para fins acadêmicos.
+    Inclui operações CRUD para gerenciamento de produtos, utilizando Java + Spring Boot + Springdoc.
+
+servers:
+  - url: https://localhost:8080
+    description: Servidor local
+
+paths:
+  /produtos:
+    get:
+      summary: Lista todos os produtos
+      responses:
+        '200':
+          description: Lista de produtos retornada com sucesso
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Produto'
+    post:
+      summary: Cria um novo produto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Produto'
+      responses:
+        '201':
+          description: Produto criado com sucesso
+
+  /produtos/{id}:
+    get:
+      summary: Obtém um produto pelo ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Produto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Produto'
+        '404':
+          description: Produto não encontrado
+
+    put:
+      summary: Atualiza um produto pelo ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Produto'
+      responses:
+        '200':
+          description: Produto atualizado com sucesso
+
+    delete:
+      summary: Remove um produto pelo ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Produto removido com sucesso
+        '404':
+          description: Produto não encontrado
+
+components:
+  schemas:
+    Produto:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nome:
+          type: string
+          example: "Teclado Mecânico"
+        preco:
+          type: number
+          format: float
+          example: 199.90
+        quantidade:
+          type: integer
+          example: 10
